@@ -10,14 +10,13 @@ source /usr/share/yunohost/helpers
 if [ $database != "none" ]; then
     ynh_script_progression "Removing the database..."
 
-    db_name=$(ynh_app_setting_get --key=db_name)
-    db_user=$db_name
-
     # Remove a database if it exists, along with the associated user
     if [ $database == "mysql" ]; then
-        ynh_mysql_drop_db && ynh_mysql_drop_user --db_user=$db_user --db_name=$db_name
+        ynh_mysql_drop_user $db_user
+        ynh_mysql_drop_db $db_name 
     elif [ $database == "postgresql" ]; then
-        ynh_psql_drop_db && ynh_psql_drop_user --db_user=$db_user --db_name=$db_name
+        ynh_psql_drop_user $db_user
+        ynh_psql_drop_db $db_name 
     fi
 fi
 
