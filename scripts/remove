@@ -12,11 +12,11 @@ if [ $database != "none" ]; then
 
     # Remove a database if it exists, along with the associated user
     if [ $database == "mysql" ]; then
-        ynh_mysql_drop_user $db_user
         ynh_mysql_drop_db $db_name 
+        ynh_mysql_drop_user $db_user
     elif [ $database == "postgresql" ]; then
-        ynh_psql_drop_user $db_user
         ynh_psql_drop_db $db_name 
+        ynh_psql_drop_user $db_user
     fi
 fi
 
