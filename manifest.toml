@@ -5,7 +5,7 @@ name = "My Webapp"
 description.en = "Custom Web app with SFTP access to serve static (HTML, CSS, JS) and PHP files"
 description.fr = "Application Web personnalisée avec accès SFTP pour servir des fichiers statiques (HTML, CSS, JS) et PHP"
 
-version = "1.0~ynh21"
+version = "1.0~ynh22"
 
 maintainers = []
 
@@ -52,7 +52,7 @@ ram.runtime = "50M"
     ask.en = "Choose a PHP version you want to use for your app"
     ask.fr = "Choisissez une version PHP que vous souhaitez utiliser pour votre application"
     type = "select"
-    choices = ["none", "8.3", "8.4", "8.5", "8.6"]
+    choices = ["none", "8.2", "8.3", "8.4", "8.5", "8.6"]
     default = "none"
 
     [install.database]
