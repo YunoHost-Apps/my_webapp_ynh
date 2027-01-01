@@ -57,7 +57,7 @@ ynh_script_progression "Configuring NGINX web server..."
 nginx_extra_conf_dir="/etc/nginx/conf.d/$domain.d/$app.d"
 mkdir -p "$nginx_extra_conf_dir"
 
-# Prepare nginx extra conf
+# Prepare NGINX extra conf
 if [ $php_version != "none" ]
 then
     ynh_config_add --template="nginx-php.conf" --destination="$nginx_extra_conf_dir/php.conf"
