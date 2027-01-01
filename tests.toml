@@ -20,17 +20,17 @@ test_format = 1.0
 [84_test]
 
     only = ["install.subdir", "backup_restore", "upgrade" ]
-    args.phpversion = "8.4"
+    args.php_version = "8.4"
 
 [85_test]
 
     only = ["install.subdir", "backup_restore", "upgrade" ]
-    args.phpversion = "8.5"
+    args.php_version = "8.5"
 
 [86_test]
 
     only = ["install.subdir", "backup_restore", "upgrade" ]
-    args.phpversion = "8.6"
+    args.php_version = "8.6"
 
 [mysql_test]
 
