@@ -39,7 +39,7 @@ name.fr = "Configuration de My Webapp"
     name.en = "PHP-FPM configuration"
     name.fr = "Configuration PHP-FPM"
 
-        [main.php_fpm_config.phpversion]
+        [main.php_fpm_config.php_version]
         ask.en = "PHP version"
         ask.fr = "Version PHP"
         type = "select"

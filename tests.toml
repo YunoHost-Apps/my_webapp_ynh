@@ -10,41 +10,46 @@ test_format = 1.0
     args.custom_error_file = "0"
     args.password = "SuperDuper_StrongPassw0rd"
     args.database = "none"
-    args.phpversion = "8.3"
+<<<<<<< Updated upstream
+    args.phpversion = "none"
     test_upgrade_from.bf5d3ed.name = "1.0~ynh14"
     test_upgrade_from.bf5d3ed.args.with_mysql = "0"
     test_upgrade_from.bf5d3ed.args.domain = "sub.domain.tld"
     test_upgrade_from.bf5d3ed.args.path = "/"
     test_upgrade_from.bf5d3ed.args.password = "SuperDuper_StrongPassw0rd"
+=======
+    args.phpversion = "8.3"
+    test_upgrade_from.9adfe9e.name = "1.0~ynh22"
+    test_upgrade_from.9adfe9e.args.with_mysql = "0"
+    test_upgrade_from.9adfe9e.args.domain = "sub.domain.tld"
+    test_upgrade_from.9adfe9e.args.path = "/"
+    test_upgrade_from.9adfe9e.args.password = "SuperDuper_StrongPassw0rd"
+>>>>>>> Stashed changes
 
 [84_test]
 
     only = ["install.subdir", "backup_restore", "upgrade" ]
-    args.phpversion = "8.4"
+    args.php_version = "8.4"
 
 [85_test]
 
     only = ["install.subdir", "backup_restore", "upgrade" ]
-    args.phpversion = "8.5"
+    args.php_version = "8.5"
 
 [86_test]
 
     only = ["install.subdir", "backup_restore", "upgrade" ]
-    args.phpversion = "8.6"
-
-[none_test]
-
-    args.phpversion = "none"
+    args.php_version = "8.6"
 
 [mysql_test]
 
-    only = ["install.subdir", "backup_restore", "upgrade", "upgrade.bf5d3ed" ]
+    only = ["install.subdir", "backup_restore", "upgrade", "upgrade.9adfe9e" ]
     args.database = "mysql"
-    test_upgrade_from.bf5d3ed.name = "1.0~ynh14"
-    test_upgrade_from.bf5d3ed.args.with_mysql = "1"
-    test_upgrade_from.bf5d3ed.args.domain = "sub.domain.tld"
-    test_upgrade_from.bf5d3ed.args.path = "/"
-    test_upgrade_from.bf5d3ed.args.password = "SuperDuper_StrongPassw0rd"
+    test_upgrade_from.9adfe9e.name = "1.0~ynh22"
+    test_upgrade_from.9adfe9e.args.with_mysql = "1"
+    test_upgrade_from.9adfe9e.args.domain = "sub.domain.tld"
+    test_upgrade_from.9adfe9e.args.path = "/"
+    test_upgrade_from.9adfe9e.args.password = "SuperDuper_StrongPassw0rd"
 
 [postgresql_test]
 
@@ -54,8 +59,8 @@ test_format = 1.0
 [custom_error_file_test]
 
     args.custom_error_file = "1"
-    test_upgrade_from.bf5d3ed.name = "1.0~ynh14"
-    test_upgrade_from.bf5d3ed.args.with_mysql = "0"
-    test_upgrade_from.bf5d3ed.args.domain = "sub.domain.tld"
-    test_upgrade_from.bf5d3ed.args.path = "/"
-    test_upgrade_from.bf5d3ed.args.password = "SuperDuper_StrongPassw0rd"
+    test_upgrade_from.9adfe9e.name = "1.0~ynh22"
+    test_upgrade_from.9adfe9e.args.with_mysql = "0"
+    test_upgrade_from.9adfe9e.args.domain = "sub.domain.tld"
+    test_upgrade_from.9adfe9e.args.path = "/"
+    test_upgrade_from.9adfe9e.args.password = "SuperDuper_StrongPassw0rd"

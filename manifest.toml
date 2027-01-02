@@ -5,7 +5,7 @@ name = "My Webapp"
 description.en = "Custom Web app with SFTP access to serve static (HTML, CSS, JS) and PHP files"
 description.fr = "Application Web personnalisée avec accès SFTP pour servir des fichiers statiques (HTML, CSS, JS) et PHP"
 
-version = "1.0~ynh22"
+version = "1.0~ynh23"
 
 maintainers = []
 
@@ -14,6 +14,7 @@ license = "GPL-3.0-only"
 
 [integration]
 yunohost = ">= 12.1.40"
+helpers_version = "2.1"
 architectures = "all"
 multi_instance = true
 
@@ -48,7 +49,7 @@ ram.runtime = "50M"
     type = "group"
     default = "visitors"
 
-    [install.phpversion]
+    [install.php_version]
     ask.en = "Choose a PHP version you want to use for your app"
     ask.fr = "Choisissez une version PHP que vous souhaitez utiliser pour votre application"
     type = "select"
@@ -74,6 +75,7 @@ ram.runtime = "50M"
     [resources.system_user]
 
     [resources.install_dir]
+    group = "www-data:r-x"
 
     [resources.permissions]
     main.url = "/"
@@ -84,18 +86,18 @@ ram.runtime = "50M"
         if [[ "$database" == "mysql" ]]; then
             echo "mariadb-server"
 
-            if [[ "$phpversion" != none ]]; then
-                echo "php${phpversion}-mysql"
+            if [[ "$php_version" != none ]]; then
+                echo "php${php_version}-mysql"
             fi
         elif [[ "$database" == "postgresql" ]]; then
             echo "postgresql postgresql-contrib"
 
-            if [[ "$phpversion" != none ]]; then
-                echo "php${phpversion}-pgsql"
+            if [[ "$php_version" != none ]]; then
+                echo "php${php_version}-pgsql"
             fi
         fi
 
-        if [[ "$phpversion" != none ]]; then
-            echo "php${phpversion}-fpm"
+        if [[ "$php_version" != none ]]; then
+            echo "php${php_version}-fpm"
         fi
     """
